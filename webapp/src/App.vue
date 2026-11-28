@@ -159,6 +159,8 @@ onBeforeUnmount(() => {
 
       <RouterView v-if="me && allowed(route.path, me.role)" />
     </main>
+    <!-- The build stamped into the server binary, from /api/status; it needs a session. -->
+    <footer v-if="me && status" class="footer muted">Wrench {{ status.version }}</footer>
   </template>
 </template>
 
@@ -203,6 +205,11 @@ main,
 .signin .button {
   margin-top: 8px;
   padding: 8px 16px;
+}
+.footer {
+  padding: 8px 24px 16px;
+  font-size: 12px;
+  text-align: center;
 }
 .error {
   color: var(--bad);
