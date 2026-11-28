@@ -28,7 +28,7 @@ the backup, so `.env` never reaches a container or a backup.
    Store `WRENCH_BACKUP_RESTIC_PASSWORD` and the S3 credentials outside the node: they are needed to restore.
 3. `make prod-config` validates the compose file against that `.env`.
 4. `export WRENCH_BUILD_VERSION=$(git describe --tags --always --dirty) WRENCH_BUILD_COMMIT=$(git rev-parse --short HEAD)`
-   (shown in the Overview status widget and in `wrench version`), then
+   (shown in the dashboard footer, the Overview status widget and `wrench version`), then
    `docker compose -f deploy/production/docker-compose.yaml up -d --build`.
 5. Check `https://<domain>/healthz`, sign in, and run a first backup:
    `docker compose -f deploy/production/docker-compose.yaml exec backup wrench backup`.
@@ -156,6 +156,7 @@ The dashboard is a single-page app with these tabs:
 Users have no request journal of their own: their usage is in the Usage tab and their sessions in Sessions.
 An icon in the top bar shows whether requests run: Running, Degraded (a system check is not ok; administrators only),
 Paused or Unknown, named in its tooltip. Clicking it lists the pause reasons and, for administrators, the system checks.
+The footer shows the server build (`Wrench <version> (<commit>)`) to every signed-in user.
 The dashboard updates itself: the server announces changes over `GET /api/events` and each widget or table
 re-reads its data (at most once a second per topic), so there is no Refresh button. The Overview and Usage
 cards state their period (`24h`, `7d`, `30d`) and show it as one strip of cells (the last 24 hours, the last 168

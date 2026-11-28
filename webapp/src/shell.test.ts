@@ -164,6 +164,24 @@ describe("shell", () => {
     expect(wrapper.find("[data-banner]").exists()).toBe(false);
   });
 
+  it("shows the server version in the footer once signed in", async () => {
+    const { wrapper } = await shell("user");
+    expect(wrapper.find("footer").text()).toBe("Wrench v");
+  });
+
+  it("renders no footer without a session", async () => {
+    const f = fakeFetch("user");
+    f.failing.set("/api/me", 401);
+    const router = createAppRouter(createMemoryHistory());
+    await router.push("/");
+    const wrapper = mount(App, {
+      props: { fetchFn: f.fn, live: stubLive().live },
+      global: { plugins: [router] },
+    });
+    await flushPromises();
+    expect(wrapper.find("footer").exists()).toBe(false);
+  });
+
   it("renders the status alerts in the banner", async () => {
     const { wrapper } = await shell("user", "/", [
       { key: "provider:openrouter", severity: "critical", message: "OpenRouter is unreachable" },
